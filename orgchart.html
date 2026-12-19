@@ -45,6 +45,16 @@
     width:120px; height:3px; background:var(--amber);
     box-shadow:0 0 16px 2px var(--amber-glow);
   }
+  .company-logo{
+    display:block;
+    width:190px;
+    max-width:55vw;
+    height:auto;
+    max-height:76px;
+    object-fit:contain;
+    margin:0 auto 22px;
+    filter:drop-shadow(0 5px 18px rgba(0,0,0,.28));
+  }
   .eyebrow{
     font-family:'Oswald',sans-serif;
     letter-spacing:0.35em;
@@ -277,17 +287,177 @@
     .tile{width:118px; padding:10px 6px 10px;}
     .avatar, .avatar-fallback{width:52px; height:52px;}
   }
+
+  /* CINEMATIC MOTION LAYER */
+  body{
+    background:
+      radial-gradient(ellipse at 50% -12%, rgba(232,163,61,.16), transparent 42%),
+      radial-gradient(ellipse at 12% 38%, rgba(60,90,130,.12), transparent 38%),
+      radial-gradient(ellipse at 88% 72%, rgba(232,163,61,.08), transparent 34%),
+      repeating-linear-gradient(180deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px),
+      linear-gradient(135deg,#0b0e13 0%,#171c25 48%,#0d1118 100%);
+    background-size: auto,auto,auto,auto,220% 220%;
+    animation: cinematicBackground 24s ease-in-out infinite alternate;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.035) 49%,transparent 63%);
+    transform:translateX(-120%);
+    animation:lightSweep 13s ease-in-out infinite;
+  }
+  body::after{
+    content:"";
+    position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.22;
+    background-image:radial-gradient(rgba(255,255,255,.32) .65px,transparent .8px);
+    background-size:34px 34px;
+    mask-image:linear-gradient(to bottom,black,transparent 85%);
+    animation:particleDrift 45s linear infinite;
+  }
+  header,main,footer{position:relative;z-index:1}
+  header{animation:headerReveal 1.1s cubic-bezier(.2,.8,.2,1) both}
+  header::after{animation:lineGlow 3s ease-in-out infinite}
+  h1{animation:titleReveal 1.25s cubic-bezier(.16,1,.3,1) both}
+  .eyebrow{animation:fadeUp .8s .12s both}
+  .subhead{animation:fadeUp .9s .28s both}
+  .controls{animation:fadeUp .9s .42s both;flex-wrap:wrap}
+  #refreshBtn,#printBtn{
+    background:linear-gradient(135deg,rgba(232,163,61,.12),rgba(232,163,61,.025));
+    border:1px solid rgba(232,163,61,.42);
+    color:#f2bd70;
+    font-family:'Oswald',sans-serif; letter-spacing:.1em;
+    text-transform:uppercase;font-size:12px;padding:0 18px;
+    min-height:43px;border-radius:3px;cursor:pointer;
+    transition:transform .25s,border-color .25s,box-shadow .25s,background .25s;
+    position:relative;overflow:hidden;
+  }
+  #refreshBtn::before,#printBtn::before{
+    content:"";position:absolute;inset:0;left:-120%;width:80%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);
+    transform:skewX(-20deg);transition:left .55s;
+  }
+  #refreshBtn:hover::before,#printBtn:hover::before{left:140%}
+  #refreshBtn:hover,#printBtn:hover{
+    transform:translateY(-3px);border-color:var(--amber);
+    box-shadow:0 0 22px rgba(232,163,61,.2),0 8px 22px rgba(0,0,0,.25);
+    background:linear-gradient(135deg,rgba(232,163,61,.22),rgba(232,163,61,.06));
+  }
+  #search{transition:box-shadow .3s,border-color .3s,transform .3s}
+  #search:focus{transform:translateY(-2px);box-shadow:0 0 0 1px var(--amber-dim),0 0 24px rgba(232,163,61,.13)}
+  .tree-wrap{position:relative;perspective:1200px;animation:boardReveal 1s .2s both}
+  .tree-wrap::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 0%,rgba(232,163,61,.07),transparent 55%);
+  }
+  .org-tree li{animation:nodeDrop .7s cubic-bezier(.2,.8,.2,1) both}
+  .org-tree li:nth-child(2n){animation-delay:.08s}
+  .org-tree li:nth-child(3n){animation-delay:.16s}
+  .org-tree li:nth-child(4n){animation-delay:.24s}
+  .org-tree li::before,.org-tree li::after,.org-tree li > ul::before{
+    border-color:rgba(232,163,61,.75);
+    filter:drop-shadow(0 0 3px rgba(232,163,61,.38));
+  }
+  .tile{
+    border-radius:7px;
+    background:linear-gradient(145deg,#fff9eb 0%,#eee5d1 100%);
+    box-shadow:0 8px 0 rgba(0,0,0,.28),0 12px 28px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.65);
+    transform-style:preserve-3d;
+    animation:tileShimmer 7s ease-in-out infinite;
+  }
+  .tile::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.42) 48%,transparent 70%);
+    opacity:0;transition:opacity .3s;
+  }
+  .tile:hover{
+    transform:translateY(-8px) scale(1.045) rotateX(2deg);
+    box-shadow:0 11px 0 rgba(0,0,0,.28),0 18px 34px rgba(0,0,0,.32),0 0 24px rgba(232,163,61,.16);
+  }
+  .tile:hover::after{opacity:1}
+  .avatar,.avatar-fallback{
+    transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
+  }
+  .tile:hover .avatar,.tile:hover .avatar-fallback{
+    transform:scale(1.08);
+    box-shadow:0 0 0 2px var(--amber),0 0 22px rgba(232,163,61,.35);
+  }
+  .tile.dimmed{filter:grayscale(.7);opacity:.16;transform:scale(.96)}
+  .emp-name{letter-spacing:.045em}
+  #status{animation:softPulse 1.8s ease-in-out infinite}
+  footer{animation:fadeUp 1s .7s both}
+  @keyframes cinematicBackground{0%{background-position:0 0,0 0,0 0,0 0,0% 50%}100%{background-position:0 0,0 0,0 0,0 0,100% 50%}}
+  @keyframes lightSweep{0%,35%{transform:translateX(-120%)}65%,100%{transform:translateX(120%)}}
+  @keyframes particleDrift{from{transform:translateY(0)}to{transform:translateY(-34px)}}
+  @keyframes headerReveal{from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes titleReveal{from{opacity:0;transform:translateY(24px) scale(.96);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes boardReveal{from{opacity:0;transform:translateY(24px) rotateX(4deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+  @keyframes nodeDrop{from{opacity:0;transform:translateY(-18px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes lineGlow{0%,100%{box-shadow:0 0 10px 1px var(--amber-glow)}50%{box-shadow:0 0 25px 5px var(--amber-glow)}}
+  @keyframes tileShimmer{0%,100%{box-shadow:0 8px 0 rgba(0,0,0,.28),0 12px 28px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.65)}50%{box-shadow:0 8px 0 rgba(0,0,0,.28),0 12px 30px rgba(232,163,61,.08),inset 0 0 0 1px rgba(255,255,255,.65)}}
+  @keyframes softPulse{0%,100%{opacity:.65}50%{opacity:1}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+  }
+
+  /* PRINT: landscape + scale the complete org chart to one page. */
+  @page{size:A4 landscape;margin:7mm}
+  @media print{
+    html,body{width:100%;height:auto;margin:0!important;padding:0!important;background:#fff!important;color:#111!important}
+    body::before,body::after,header .controls,footer,#status,#unlinkedNote{display:none!important}
+    header{padding:0 0 3mm!important;border:0!important;background:#fff!important;animation:none!important}
+    .company-logo{
+      width:34mm!important;
+      max-width:none!important;
+      max-height:13mm!important;
+      padding:1.5mm 3mm!important;
+      margin:0 auto 2mm!important;
+      background:#171c25!important;
+      border-radius:1mm!important;
+      filter:none!important;
+      object-fit:contain!important;
+    }
+    header::after{display:none!important}
+    .eyebrow{color:#555!important;font-size:8pt!important;margin:0 0 2mm!important}
+    h1{color:#111!important;font-size:19pt!important;text-shadow:none!important;animation:none!important}
+    .subhead{color:#555!important;font-size:7pt!important;margin-top:1mm!important}
+    main{max-width:none!important;margin:0!important;padding:0!important}
+    .tree-wrap{margin:2mm 0 0!important;padding:0!important;overflow:visible!important;perspective:none!important;animation:none!important}
+    .tree-wrap::before{display:none!important}
+    #board{
+      display:flex!important;
+      justify-content:center!important;
+      align-items:flex-start!important;
+      overflow:visible!important;
+      width:100%!important;
+      zoom:var(--print-scale,1);
+    }
+    .org-tree,.org-tree ul{width:max-content!important}
+    .org-tree li{animation:none!important;break-inside:avoid!important;page-break-inside:avoid!important}
+    .tile{animation:none!important;box-shadow:none!important;border:1px solid #aaa!important;background:#fff!important;transform:none!important;break-inside:avoid!important}
+    .tile::after{display:none!important}
+    .emp-name{color:#111!important}
+    .emp-role{color:#80520d!important}
+    .emp-dept{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    .avatar,.avatar-fallback{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    .org-tree li::before,.org-tree li::after,.org-tree li > ul::before{filter:none!important;border-color:#777!important}
+    *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  }
+
 </style>
 </head>
 <body>
 
 <header>
+  <img class="company-logo" loading="eager" src="https://prakashjewellers.co/assets/logo-light.png" alt="Prakash Jewellers logo">
   <p class="eyebrow">Reporting Structure</p>
-  <h1>Company Directory</h1>
+  <h5>Company Directory</h5>
   <p class="subhead">Live org tree, synced from Google Sheets</p>
   <div class="controls">
     <input id="search" type="text" placeholder="Find a person, department, or title…">
-    <button id="refreshBtn" type="button">Refresh</button>
+    <button id="refreshBtn" type="button">↻ Refresh</button>
+    <button id="printBtn" type="button" title="Print org chart in landscape, fitted to one page">⎙ Print Chart</button>
   </div>
 </header>
 
@@ -418,6 +588,39 @@ function buildForest(rows){
   return roots;
 }
 
+function normalizePhotoUrl(value){
+  const raw = String(value || "").trim();
+  if (!raw) return "";
+
+  // Keep ordinary image URLs unchanged.
+  try {
+    const url = new URL(raw);
+    const host = url.hostname.toLowerCase();
+
+    if (host.includes("drive.google.com") || host === "drive.googleusercontent.com") {
+      let fileId = url.searchParams.get("id");
+
+      // Also accept /file/d/FILE_ID/view, /document/d/FILE_ID, etc.
+      if (!fileId) {
+        const match = url.pathname.match(/\/(?:file|document|uc)\/d\/([^/]+)/i);
+        if (match) fileId = match[1];
+      }
+
+      // Some copied Drive URLs include the ID after ?export=download&id=...
+      if (!fileId) fileId = url.searchParams.get("id");
+
+      if (fileId) {
+        // Thumbnail endpoint is generally more reliable for displaying Drive images in <img>.
+        return `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w400`;
+      }
+    }
+
+    return raw;
+  } catch (e) {
+    return raw;
+  }
+}
+
 function buildTile(emp){
   const tile = document.createElement("div");
   tile.className = "tile";
@@ -427,14 +630,36 @@ function buildTile(emp){
   img.className = "avatar";
   img.alt = emp.name;
   img.loading = "lazy";
-  img.src = emp.photo;
-  img.onerror = () => {
+  img.referrerPolicy = "no-referrer";
+
+  // Supports Google Drive share links and direct image URLs.
+  // The Drive file must be shared as "Anyone with the link – Viewer".
+  const photoUrl = normalizePhotoUrl(emp.photo);
+  const photoCandidates = photoUrl ? [photoUrl] : [];
+  let photoAttempt = 0;
+
+  const showAvatarFallback = () => {
     const fb = document.createElement("div");
     fb.className = "avatar-fallback";
     fb.style.background = colorFor(emp.name || emp.designation || "x");
     fb.textContent = initials(emp.name);
     img.replaceWith(fb);
   };
+
+  img.onerror = () => {
+    photoAttempt++;
+    if (photoAttempt < photoCandidates.length) {
+      img.src = photoCandidates[photoAttempt];
+    } else {
+      showAvatarFallback();
+    }
+  };
+
+  if (photoCandidates.length) {
+    img.src = photoCandidates[0];
+  } else {
+    showAvatarFallback();
+  }
 
   const name = document.createElement("div");
   name.className = "emp-name";
@@ -534,6 +759,39 @@ async function load(){
     status.innerHTML = "Couldn't load the directory.<br>" + String(err.message || err);
   }
 }
+
+function preparePrint(){
+  const board = document.getElementById("board");
+  const tree = board.querySelector(".org-tree");
+  if (!tree) return;
+
+  // A4 landscape printable area: 283 x 196 mm with the @page margins.
+  // Reserve space for the compact logo/title header and a small safety margin.
+  const pxPerMm = 96 / 25.4;
+  const availableWidth = 279 * pxPerMm;
+  const availableHeight = 168 * pxPerMm;
+
+  // Measure the complete tree, not the scroll container (which can be wider
+  // or narrower than the actual hierarchy).
+  const rect = tree.getBoundingClientRect();
+  const chartWidth = Math.max(tree.scrollWidth, rect.width);
+  const chartHeight = Math.max(tree.scrollHeight, rect.height);
+
+  if (!chartWidth || !chartHeight) return;
+
+  // Never impose a minimum scale: large org charts must be allowed to shrink
+  // enough to fit instead of silently spilling onto a second page.
+  const scale = Math.min(1, availableWidth / chartWidth, availableHeight / chartHeight);
+  board.style.setProperty("--print-scale", scale.toFixed(4));
+}
+document.getElementById("printBtn").addEventListener("click", () => {
+  preparePrint();
+  window.print();
+});
+window.addEventListener("beforeprint", preparePrint);
+window.addEventListener("afterprint", () => {
+  document.getElementById("board").style.removeProperty("--print-scale");
+});
 
 document.getElementById("refreshBtn").addEventListener("click", load);
 load();
