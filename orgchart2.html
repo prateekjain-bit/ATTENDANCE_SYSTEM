@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b4b">
+<title>Prakash Jewellers | Company Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;750&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#f4f7f5; --surface:#ffffff; --surface-soft:#edf3ef;
+  --ink:#17251e; --muted:#66756d; --line:#dce6df;
+  --green:#176b4b; --green-dark:#104c36; --green-soft:#e3f1e9;
+  --gold:#c79a45; --shadow:0 10px 28px rgba(23,55,39,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;width:100%}
+body{
+  background:var(--page); color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding:0 0 36px; overflow-x:hidden;
+}
+header{
+  padding:clamp(22px,3vw,34px) clamp(16px,3vw,38px) 24px;
+  text-align:left; background:linear-gradient(145deg,#103e2e,#176b4b 65%,#25805b);
+  color:#fff; position:relative; overflow:hidden;
+}
+.header-layout{
+  position:relative;z-index:1;display:flex;align-items:flex-start;
+  justify-content:space-between;gap:32px;width:100%;max-width:1600px;margin:0 auto;
+}
+.brand-block{min-width:250px;flex:0 1 420px;padding-top:2px}
+.header-actions{flex:1;min-width:0;max-width:850px}
+
+header:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 12% 0%,rgba(255,255,255,.13),transparent 34%),
+             radial-gradient(circle at 90% 100%,rgba(216,180,105,.16),transparent 30%);
+}
+header>*{position:relative;z-index:1}
+.company-logo{
+  display:block;width:clamp(132px,18vw,190px);max-width:60vw;height:auto;
+  max-height:68px;object-fit:contain;margin:0 0 14px;
+  filter:drop-shadow(0 3px 12px rgba(0,0,0,.16));
+}
+.eyebrow{
+  margin:0 0 7px;color:#d9eadf;font-size:11px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;
+}
+h1{margin:0;font-size:clamp(25px,4vw,38px);line-height:1.12;font-weight:750;letter-spacing:-.035em}
+.subhead{margin:9px 0 0;color:#d7e8de;font-size:13px}
+.controls{
+  width:100%;margin:2px 0 0;padding:0;
+  display:grid;grid-template-columns:minmax(220px,1fr) auto auto;gap:10px;
+}
+#search{
+  width:100%;min-width:0;height:44px;padding:0 15px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.28);outline:none;background:#fff;color:var(--ink);
+  font:500 14px Inter, sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.08);
+}
+#search::placeholder{color:#8b9890}
+#search:focus{border-color:#e4c47f;box-shadow:0 0 0 3px rgba(228,196,127,.25)}
+button{
+  min-height:44px;border:1px solid rgba(255,255,255,.28);border-radius:10px;
+  padding:0 16px;background:rgba(255,255,255,.12);color:#fff;
+  font:650 13px Inter,sans-serif;cursor:pointer;transition:.18s ease;
+  white-space:nowrap;
+}
+button:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
+button:focus-visible{outline:3px solid #e8cc91;outline-offset:2px}
+.toolbar{
+  max-width:none;margin:12px 0 0;padding:0;
+  display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap;
+}
+.toolbar-note{font-size:12px;color:#d6e7dd;text-align:right}
+.zoom-tools{display:flex;gap:7px;align-items:center}
+.zoom-tools button{min-height:34px;padding:0 11px;font-size:12px}
+main{width:100%;max-width:100%;margin:0 auto;padding:0 clamp(10px,2vw,24px)}
+#status{
+  width:min(100%,700px);margin:28px auto;padding:22px 18px;text-align:center;
+  border:1px solid var(--line);border-radius:14px;background:var(--surface);
+  color:var(--muted);font-size:14px;box-shadow:var(--shadow);
+}
+#status.error{color:#a33b32;border-color:#efc9c4;background:#fff8f7}
+#status a{color:var(--green)}
+.tree-wrap{
+  width:100%;margin:24px auto 0;padding:24px 12px 30px;
+  overflow:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);min-height:120px;
+}
+.org-tree,.org-tree ul{
+  display:flex;justify-content:center;position:relative;width:max-content;
+  margin:0 auto;padding:30px 0 0;
+}
+.org-tree{padding-top:0}
+.org-tree li{
+  list-style:none;position:relative;display:flex;flex-direction:column;
+  align-items:center;padding:30px 10px 0;
+}
+.org-tree>li{padding-top:0}
+.org-tree li:before,.org-tree li:after{
+  content:"";position:absolute;top:0;width:50%;height:30px;
+  border-top:2px solid #b8d4c3;
+}
+.org-tree li:before{right:50%;border-right:2px solid #b8d4c3}
+.org-tree li:after{left:50%;border-left:2px solid #b8d4c3}
+.org-tree li:only-child:before,.org-tree li:only-child:after{display:none}
+.org-tree li:only-child{padding-top:0}
+.org-tree li:first-child:before,.org-tree li:last-child:after{border:0}
+.org-tree li:last-child:before{border-radius:0 7px 0 0}
+.org-tree li:first-child:after{border-radius:7px 0 0 0}
+.org-tree>li:before,.org-tree>li:after{display:none}
+.org-tree li>ul:before{
+  content:"";position:absolute;top:0;left:50%;height:30px;
+  border-left:2px solid #b8d4c3;
+}
+.org-tree li.leaf>ul{display:none}
+.tile{
+  width:168px;min-height:150px;padding:15px 12px 13px;text-align:center;
+  border:1px solid #dce7df;border-top:3px solid var(--green);
+  border-radius:13px;background:#fff;box-shadow:0 5px 15px rgba(20,65,43,.07);
+  transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease;
+}
+.tile:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(20,65,43,.13)}
+.tile.dimmed{opacity:.18;filter:grayscale(.65)}
+.avatar,.avatar-fallback{
+  width:58px;height:58px;border-radius:50%;object-fit:cover;display:flex;
+  align-items:center;justify-content:center;margin:0 auto 10px;
+  border:3px solid var(--green-soft);background:#dce9e0;
+}
+.avatar-fallback{font-size:19px;font-weight:750;color:#fff}
+.emp-name{
+  color:#1b2c22;font-size:13px;font-weight:750;line-height:1.3;
+  overflow-wrap:anywhere;margin-bottom:4px;
+}
+.emp-role{
+  color:var(--green);font-size:10px;font-weight:700;line-height:1.35;
+  letter-spacing:.035em;text-transform:uppercase;overflow-wrap:anywhere;
+}
+.emp-dept{
+  display:inline-block;margin-top:8px;padding:4px 8px;border-radius:20px;
+  color:#294335!important;background:#edf4ef!important;
+  font-size:9px;font-weight:700;line-height:1.25;text-transform:uppercase;
+  letter-spacing:.035em;overflow-wrap:anywhere;max-width:100%;
+}
+.unlinked-note{
+  max-width:1000px;margin:14px auto 0;padding:11px 14px;border-radius:10px;
+  background:#fff8e9;border:1px solid #f0dfb9;color:#77591f;
+  font-size:12px;text-align:center;
+}
+footer{padding:22px 16px 0;text-align:center;color:#87948c;font-size:11px}
+#board{zoom:var(--view-scale,1)}
+@media(max-width:900px){
+  .header-layout{gap:20px}
+  .brand-block{flex-basis:300px}
+  .controls{grid-template-columns:minmax(180px,1fr) auto auto;gap:7px}
+  .controls button{padding:0 11px}
+}
+@media(max-width:700px){
+  header{padding:24px 14px 20px;text-align:center}
+  .header-layout{display:block}
+  .brand-block{min-width:0;padding:0}
+  .company-logo{margin:0 auto 14px}
+  .header-actions{max-width:none;margin-top:18px}
+  .controls{grid-template-columns:1fr 1fr;gap:8px;margin-top:0}
+  #search{grid-column:1/-1}
+  .controls button{width:100%;padding:0 10px}
+  .toolbar{justify-content:center}
+  .toolbar-note{width:100%;text-align:center}
+  .tree-wrap{margin-top:14px;padding:18px 8px 22px;border-radius:12px}
+  .org-tree li{padding-left:7px;padding-right:7px}
+  .tile{width:145px;min-height:138px;padding:12px 9px}
+  .avatar,.avatar-fallback{width:50px;height:50px}
+  .emp-name{font-size:12px}
+  .emp-role{font-size:9px}
+}
+@media(max-width:380px){
+  .tile{width:132px;padding:10px 7px}
+  .org-tree li{padding-left:5px;padding-right:5px}
+  .zoom-tools button{padding:0 9px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+/* Print: keep the complete reporting tree on one A4 landscape page. */
+@page{size:A4 landscape;margin:7mm}
+@media print{
+  html,body{width:100%;height:auto;margin:0!important;padding:0!important;background:#fff!important}
+  body{overflow:visible!important}
+  header{padding:0 0 3mm!important;background:#fff!important;color:#111!important;text-align:left!important}
+  .header-layout{display:block!important}
+  .brand-block{padding:0!important}
+  .company-logo{margin:0 0 2mm!important}
+  header:before{display:none!important}
+  .company-logo{width:34mm!important;max-width:none!important;max-height:13mm!important;
+    margin:0 auto 2mm!important;padding:1mm 2mm;background:#164b36!important;
+    border-radius:1mm;filter:none!important;object-fit:contain!important}
+  .eyebrow{color:#555!important;font-size:7pt!important;margin:0 0 1mm!important}
+  h1{color:#111!important;font-size:17pt!important}
+  .subhead{color:#555!important;font-size:6.5pt!important;margin-top:1mm!important}
+  .controls,.toolbar,footer,#status,#unlinkedNote{display:none!important}
+  main{max-width:none!important;margin:0!important;padding:0!important}
+  .tree-wrap{margin:2mm 0 0!important;padding:0!important;overflow:visible!important;
+    border:0!important;border-radius:0!important;box-shadow:none!important;min-height:0!important}
+  #board{display:flex!important;justify-content:center!important;align-items:flex-start!important;
+    overflow:visible!important;width:100%!important;zoom:var(--print-scale,1)!important}
+  .org-tree,.org-tree ul{width:max-content!important}
+  .org-tree li{animation:none!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  .tile{animation:none!important;box-shadow:none!important;border:1px solid #aaa!important;
+    border-top:2px solid #176b4b!important;background:#fff!important;transform:none!important;
+    break-inside:avoid!important}
+  .avatar,.avatar-fallback{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .emp-name{color:#111!important}.emp-role{color:#245d42!important}
+  .emp-dept{background:#edf4ef!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .org-tree li:before,.org-tree li:after,.org-tree li>ul:before{filter:none!important;border-color:#888!important}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-layout">
+    <div class="brand-block">
+      <img class="company-logo" loading="eager" src="https://prakashjewellers.co/assets/logo-light.png" alt="Prakash Jewellers logo">
+      <p class="eyebrow">Prakash Jewellers · People &amp; Leadership</p>
+      <h1>Company Directory</h1>
+      <p class="subhead">Reporting structure at a glance</p>
+    </div>
+    <div class="header-actions">
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search name, department or designation…" aria-label="Search employees">
+        <button id="refreshBtn" type="button">↻ Refresh</button>
+        <button id="printBtn" type="button" title="Print the complete chart on one landscape page">⎙ Print chart</button>
+      </div>
+      <div class="toolbar">
+        <span class="toolbar-note">Tip: Swipe or scroll sideways to explore wider teams.</span>
+        <div class="zoom-tools" aria-label="Chart zoom controls">
+          <button id="zoomOutBtn" type="button" aria-label="Zoom out">−</button>
+          <button id="zoomResetBtn" type="button">Reset zoom</button>
+          <button id="zoomInBtn" type="button" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <div id="status" role="status" aria-live="polite">Loading directory…</div>
+  <div class="tree-wrap" id="board" aria-label="Company reporting hierarchy"></div>
+  <div class="unlinked-note" id="unlinkedNote" style="display:none;"></div>
+</main>
+<footer>Search to highlight employees · Directory data refreshes from the connected sheet</footer>
+<script>
+/* =====================================================================
+CONFIGURATION
+Replace API_URL with your deployed Apps Script Web App URL
+(Deploy → New deployment → Web app → copy the URL ending in /exec)
+===================================================================== */
+const CONFIG = {
+API_URL: "https\://script.google.com/macros/s/AKfycbxeKo26RDalSZR1JN9DSKB8JKX8HFbnV45ucrR0DDvHhwtKMAEYYrs3TR7Iyefcaw/exec",
+};
+
+/* Seniority order — only used as a tie-breaker to sort siblings that share
+the same supervisor (e.g. a Manager listed before an Executive under the
+same boss). It has no effect on WHO reports to WHOM; SUPERVISOR_ID does. */
+const RANK_ORDER = [
+"chairman","managing director","md","chief executive","ceo","president",
+"director","ea to md","vice president","vp",
+"general manager","head of","retail manager",
+"senior manager","sr. mis manager","hr manager","account manager","purchase manager","manager",
+"assistant manager","team lead","lead",
+"senior executive","senior associate","senior",
+"marketing executive","sales executive","purchase executive","executive",
+"hr recruitement","hr recruitment","associate","officer",
+"process cordinator","process coordinator","coordinator",
+"analyst","data entry operator","cashier","tele calling","greeter",
+"office assistant","office boy","housekeeper","driver",
+"trainee","intern"
+];
+
+function rankOf(designation){
+const d = String(designation || "").toLowerCase().trim();
+for (let i = 0; i < RANK_ORDER.length; i++){
+const term = RANK_ORDER[i];
+const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const re = new RegExp("\\b" + escaped + "\\b");
+if (re.test(d)) return i;
+}
+return RANK_ORDER.length;
+}
+
+function levelOf(emp){
+const manual = parseFloat(emp.level);
+if (!isNaN(manual)) return manual;
+return 1000 + rankOf(emp.designation);
+}
+
+function initials(name){
+return String(name || "?")
+.trim()
+.split(/\s+/)
+.slice(0,2)
+.map(w => w[0] ? w[0].toUpperCase() : "")
+.join("");
+}
+
+function colorFor(str){
+let hash = 0;
+for (let i=0; i<str.length; i++){ hash = str.charCodeAt(i) + ((hash << 5) - hash); }
+const hue = Math.abs(hash) % 360;
+return `hsl(${hue}, 55%, 62%)`;
+}
+
+function normalizeRow(row){
+const get = (keys) => {
+for (const k of keys){
+if (row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== "") return String(row[k]).trim();
+}
+return "";
+};
+
+let rawName = get(["EMPLOYEE_NAME","NAME","EMPLOYEE"]);
+
+// The leading "12\~" serial number in EMPLOYEE_NAME doubles as this
+// person's unique ID, used to match against SUPERVISOR_ID.
+const idMatch = rawName.match(/^(\d+)\s*\~/);
+const id = idMatch ? idMatch[1] : "";
+rawName = rawName.replace(/^\d+\s*\~\s*/, "").trim();
+
+return {
+id,
+dept: get(["DEPT","DEPARTMENT"]),
+designation: get(["DESIGNATION","TITLE","ROLE"]),
+name: rawName,
+photo: get(["PHOTOURL","PHOTO_URL","EMPLOYE_SELFIE_LINK","EMPLOYEE_SELFIE_LINK","SELFIE_LINK","PHOTO"]),
+level: get(["DESIGNATION_LEVEL","LEVEL","RANK"]),
+supervisorId: get(["SUPERVISOR_ID","SUPERVISORID","REPORTS_TO","MANAGER_ID"])
+};
+}
+
+/* ---------------------------------------------------------------------
+Build the reporting tree from flat rows using id / supervisorId.
+Anyone with a blank SUPERVISOR_ID, an unrecognized one, or a
+self-reference becomes a root (top of a chart, e.g. the MD).
+--------------------------------------------------------------------- */
+function buildForest(rows){
+const byId = new Map();
+let autoId = 0;
+rows.forEach(r => {
+const key = r.id || ("row-" + (autoId++));
+byId.set(key, Object.assign({}, r, { id: key, children: [] }));
+});
+
+const roots = [];
+byId.forEach(node => {
+const supId = String(node.supervisorId || "").trim();
+if (supId && byId.has(supId) && supId !== node.id){
+byId.get(supId).children.push(node);
+} else {
+roots.push(node);
+}
+});
+
+const sortFn = (a, b) => levelOf(a) - levelOf(b) || a.name.localeCompare(b.name);
+const sortRec = (node) => { node.children.sort(sortFn); node.children.forEach(sortRec); };
+roots.sort(sortFn);
+roots.forEach(sortRec);
+
+return roots;
+}
+
+function normalizePhotoUrl(value){
+const raw = String(value || "").trim();
+if (!raw) return "";
+
+// Keep ordinary image URLs unchanged.
+try {
+const url = new URL(raw);
+const host = url.hostname.toLowerCase();
+
+if (host.includes("drive.google.com") || host === "drive.googleusercontent.com") {
+let fileId = url.searchParams.get("id");
+
+// Also accept /file/d/FILE_ID/view, /document/d/FILE_ID, etc.
+if (!fileId) {
+const match = url.pathname.match(/\/(?:file|document|uc)\/d\/([^/]+)/i);
+if (match) fileId = match[1];
+}
+
+// Some copied Drive URLs include the ID after ?export=download&id=...
+if (!fileId) fileId = url.searchParams.get("id");
+
+if (fileId) {
+// Thumbnail endpoint is generally more reliable for displaying Drive images in <img>.
+return `https\://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w400`;
+}
+}
+
+return raw;
+} catch (e) {
+return raw;
+}
+}
+
+function buildTile(emp){
+const tile = document.createElement("div");
+tile.className = "tile";
+tile.dataset.search = [emp.name, emp.designation, emp.dept].join(" ").toLowerCase();
+
+const img = document.createElement("img");
+img.className = "avatar";
+img.alt = emp.name;
+img.loading = "lazy";
+img.referrerPolicy = "no-referrer";
+
+// Supports Google Drive share links and direct image URLs.
+// The Drive file must be shared as "Anyone with the link – Viewer".
+const photoUrl = normalizePhotoUrl(emp.photo);
+const photoCandidates = photoUrl ? [photoUrl] : [];
+let photoAttempt = 0;
+
+const showAvatarFallback = () => {
+const fb = document.createElement("div");
+fb.className = "avatar-fallback";
+fb.style.background = colorFor(emp.name || emp.designation || "x");
+fb.textContent = initials(emp.name);
+img.replaceWith(fb);
+};
+
+img.onerror = () => {
+photoAttempt++;
+if (photoAttempt < photoCandidates.length) {
+img.src = photoCandidates[photoAttempt];
+} else {
+showAvatarFallback();
+}
+};
+
+if (photoCandidates.length) {
+img.src = photoCandidates[0];
+} else {
+showAvatarFallback();
+}
+
+const name = document.createElement("div");
+name.className = "emp-name";
+name.textContent = emp.name || "Unnamed";
+
+const role = document.createElement("div");
+role.className = "emp-role";
+role.textContent = emp.designation || "—";
+
+tile.append(img, name, role);
+
+if (emp.dept){
+const dept = document.createElement("div");
+dept.className = "emp-dept";
+dept.style.background = colorFor(emp.dept);
+dept.textContent = emp.dept;
+tile.appendChild(dept);
+}
+
+return tile;
+}
+
+function renderNode(node){
+const li = document.createElement("li");
+if (!node.children.length) li.classList.add("leaf");
+li.appendChild(buildTile(node));
+if (node.children.length){
+const ul = document.createElement("ul");
+node.children.forEach(child => ul.appendChild(renderNode(child)));
+li.appendChild(ul);
+}
+return li;
+}
+
+function render(rows){
+const status = document.getElementById("status");
+const board = document.getElementById("board");
+const note = document.getElementById("unlinkedNote");
+board.innerHTML = "";
+
+if (!rows.length){
+status.textContent = "No records found in the sheet yet.";
+status.classList.remove("error");
+note.style.display = "none";
+return;
+}
+status.style.display = "none";
+
+const roots = buildForest(rows);
+const ul = document.createElement("ul");
+ul.className = "org-tree";
+roots.forEach(r => ul.appendChild(renderNode(r)));
+board.appendChild(ul);
+
+const unlinkedCount = roots.length > 1 ? roots.length : 0;
+if (unlinkedCount){
+note.style.display = "block";
+note.textContent = `${unlinkedCount} people have no matching SUPERVISOR_ID and are shown as separate top-level trees.`;
+} else {
+note.style.display = "none";
+}
+
+wireSearch();
+}
+
+function wireSearch(){
+const input = document.getElementById("search");
+input.oninput = () => {
+const q = input.value.trim().toLowerCase();
+document.querySelectorAll(".tile").forEach(tile => {
+const matches = q === "" || (tile.dataset.search || "").includes(q);
+tile.classList.toggle("dimmed", !matches);
+});
+};
+}
+
+async function load(){
+const status = document.getElementById("status");
+status.style.display = "block";
+status.classList.remove("error");
+status.textContent = "Loading directory…";
+
+if (!CONFIG.API_URL || CONFIG.API_URL.includes("PASTE_YOUR")){
+status.classList.add("error");
+status.innerHTML = "No data source configured yet.\
+Set <code>CONFIG.API_URL</code> in index.html to your deployed Apps Script URL.";
+return;
+}
+
+try{
+const res = await fetch(CONFIG.API_URL, { cache: "no-store" });
+if (!res.ok) throw new Error("HTTP " + res.status);
+const data = await res.json();
+const rows = (Array.isArray(data) ? data : []).map(normalizeRow).filter(r => r.name);
+render(rows);
+} catch (err){
+status.classList.add("error");
+status.innerHTML = "Couldn't load the directory.\
+" + String(err.message || err);
+}
+}
+
+function preparePrint(){
+const board = document.getElementById("board");
+const tree = board.querySelector(".org-tree");
+if (!tree) return;
+
+// A4 landscape printable area: 283 x 196 mm with the @page margins.
+// Reserve space for the compact logo/title header and a small safety margin.
+const pxPerMm = 96 / 25.4;
+const availableWidth = 279 * pxPerMm;
+const availableHeight = 168 * pxPerMm;
+
+// Measure the complete tree, not the scroll container (which can be wider
+// or narrower than the actual hierarchy).
+const rect = tree.getBoundingClientRect();
+const chartWidth = Math.max(tree.scrollWidth, rect.width);
+const chartHeight = Math.max(tree.scrollHeight, rect.height);
+
+if (!chartWidth || !chartHeight) return;
+
+// Never impose a minimum scale: large org charts must be allowed to shrink
+// enough to fit instead of silently spilling onto a second page.
+const scale = Math.min(1, availableWidth / chartWidth, availableHeight / chartHeight);
+board.style.setProperty("--print-scale", scale.toFixed(4));
+}
+document.getElementById("printBtn").addEventListener("click", () => {
+preparePrint();
+window.print();
+});
+window.addEventListener("beforeprint", preparePrint);
+window.addEventListener("afterprint", () => {
+document.getElementById("board").style.removeProperty("--print-scale");
+});
+
+document.getElementById("refreshBtn").addEventListener("click", load);
+load();
+
+
+// Screen zoom controls (independent of print scaling).
+let viewScale = 1;
+function setViewScale(next){
+  viewScale = Math.max(0.55, Math.min(1.35, next));
+  document.getElementById("board").style.setProperty("--view-scale", viewScale.toFixed(2));
+}
+document.getElementById("zoomInBtn").addEventListener("click", () => setViewScale(viewScale + 0.1));
+document.getElementById("zoomOutBtn").addEventListener("click", () => setViewScale(viewScale - 0.1));
+document.getElementById("zoomResetBtn").addEventListener("click", () => setViewScale(1));
+</script>
+</body>
+</html>
